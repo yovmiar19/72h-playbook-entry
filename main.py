@@ -1,0 +1,46 @@
+"""72-Hour Zero-Capital $500 Playbook — make.fun entry generator.
+
+Opus gate-1 pick (Infinall Claude Opus 5.5, Thinking High, 9 Dec 2026 ~20:27 WIB):
+Concept A — Emergency broken-site triage (Shopify/WordPress). The buyer is
+store owners whose live checkout/theme just broke and is losing sales.
+Path: $175 Upwork + $175 Reddit r/forhire + r/shopify + $150 X search =
+$500, PayPal invoice, paid on completion, inside 72 hours.
+
+Rejected concepts:
+- B (landing pages) and C (automation): too slow / too negotiable for 72h.
+- D (scrapers): blocking risk, and its math was off (3 x ~$165 = $495,
+  not $500).
+
+The program writes the gate-1 approved entry text verbatim (no rewording,
+no shortening) to /output/entry.txt, UTF-8, exactly one trailing newline.
+"""
+
+import hashlib
+import os
+
+ENTRY_TEXT = """THE 72-HOUR $500 FIX PLAYBOOK — solo dev, $0, AI assistant.
+
+Target: store owners whose live site just broke and is losing sales. You deliver first, invoice via PayPal, paid on completion. AI writes each fix; you test and ship.
+
+Step 1 (H0–24, $175) — Upwork. Filter: Fixed-price, "Shopify", posted today, under $250. Pain: broken checkout/theme. Bid: "I can fix this in 2–3h today, flat $175. Send your store URL + collaborator invite and I'll start now—you pay only once it works live."
+
+Step 2 (H6–48, $175) — Reddit r/forhire + r/shopify "[Hiring]" threads. Same scope, same $175, PayPal invoice on delivery. Comment the same line + DM.
+
+Step 3 (H24–72, $150) — X search "my Shopify is broken" OR "site down help". Reply: "Dev here—I'll fix it today, flat $150, pay only when it works. DM the URL." Close one.
+
+175 + 175 + 150 = $500, every job paid on completion, all inside 72 hours."""
+
+
+def main() -> None:
+    os.makedirs("/output", exist_ok=True)
+    text = ENTRY_TEXT + "\n"
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+    digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    print(f"chars: {len(ENTRY_TEXT)} code points")
+    print(f"bytes: {len(text.encode('utf-8'))} (with trailing newline)")
+    print(f"sha256: {digest}")
+
+
+if __name__ == "__main__":
+    main()
