@@ -13,6 +13,15 @@ Rejected concepts:
 
 The program writes the gate-1 approved entry text verbatim (no rewording,
 no shortening) to /output/entry.txt, UTF-8, exactly one trailing newline.
+
+Verified output (re-check after any change to main.py):
+- 889 code points (ENTRY_TEXT, excluding the trailing newline)
+- 910 bytes with the single trailing newline
+- SHA-256: f1808a0aa64756d473b475710a47c80f790d6d629d4ee99e5b0238983f70c393
+
+DO NOT change the entry text: it must stay byte-identical through gate-2
+and submission. main() asserts the 1-1000 code-point limit and verifies the
+written bytes match the expected UTF-8 encoding exactly.
 """
 
 import hashlib
