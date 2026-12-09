@@ -32,10 +32,24 @@ Step 3 (H24–72, $150) — X search "my Shopify is broken" OR "site down help".
 
 
 def main() -> None:
+    # Hardening: the entry text is gate-1 approved and must stay byte-identical.
+    # The 1000-character cap is on code points, per the bounty spec.
+    assert 1 <= len(ENTRY_TEXT) <= 1000, (
+        f"entry must be 1-1000 code points, got {len(ENTRY_TEXT)}"
+    )
     os.makedirs("/output", exist_ok=True)
     text = ENTRY_TEXT + "\n"
+    expected_bytes = text.encode("utf-8")
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
+    # Post-write check: the file must be exactly the UTF-8 encoding of the
+    # entry text plus the single trailing newline — no more, no less.
+    with open("/output/entry.txt", "rb") as f:
+        written_bytes = f.read()
+    assert written_bytes == expected_bytes, (
+        f"post-write byte check failed: file is {len(written_bytes)} bytes, "
+        f"expected {len(expected_bytes)}"
+    )
     digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
     print(f"chars: {len(ENTRY_TEXT)} code points")
     print(f"bytes: {len(text.encode('utf-8'))} (with trailing newline)")
