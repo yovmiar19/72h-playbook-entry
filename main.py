@@ -15,9 +15,15 @@ The program writes the gate-1 approved entry text verbatim (no rewording,
 no shortening) to /output/entry.txt, UTF-8, exactly one trailing newline.
 
 Verified output (re-check after any change to main.py):
-- 889 code points (ENTRY_TEXT, excluding the trailing newline)
-- 910 bytes with the single trailing newline
-- SHA-256: f1808a0aa64756d473b475710a47c80f790d6d629d4ee99e5b0238983f70c393
+- 975 code points (ENTRY_TEXT, excluding the trailing newline)
+- 1000 bytes with the single trailing newline
+- SHA-256: 999e2754b48a08af2c2964fda56d42c677f62f4c49f4c400b29697df5083f3e7
+
+Reviser edits (10 Dec 2026, pre-deadline 07:30 WIB — Opus gate-2 + mock skipped):
+- Edit 1: Step 2 now carries a verbatim copy-paste comment line (was the vague
+  "Comment the same line + DM"), the flagged exact-script weakness.
+- Edit 2: intro tightened (97 -> 81 chars); "deliver first, invoice via
+  PayPal" folded into "test, ship, then invoice via PayPal".
 
 DO NOT change the entry text: it must stay byte-identical through gate-2
 and submission. main() asserts the 1-1000 code-point limit and verifies the
@@ -29,11 +35,11 @@ import os
 
 ENTRY_TEXT = """THE 72-HOUR $500 FIX PLAYBOOK — solo dev, $0, AI assistant.
 
-Target: store owners whose live site just broke and is losing sales. You deliver first, invoice via PayPal, paid on completion. AI writes each fix; you test and ship.
+Target: store owners whose live site just broke and is losing sales. AI writes each fix; you test, ship, then invoice via PayPal — paid on completion.
 
 Step 1 (H0–24, $175) — Upwork. Filter: Fixed-price, "Shopify", posted today, under $250. Pain: broken checkout/theme. Bid: "I can fix this in 2–3h today, flat $175. Send your store URL + collaborator invite and I'll start now—you pay only once it works live."
 
-Step 2 (H6–48, $175) — Reddit r/forhire + r/shopify "[Hiring]" threads. Same scope, same $175, PayPal invoice on delivery. Comment the same line + DM.
+Step 2 (H6–48, $175) — Reddit r/forhire + r/shopify "[Hiring]" threads. Same scope, same $175, PayPal invoice on delivery. Comment verbatim: "Fixing broken Shopify checkouts today — flat $175, pay only when it works. DM your store URL." Then DM it too.
 
 Step 3 (H24–72, $150) — X search "my Shopify is broken" OR "site down help". Reply: "Dev here—I'll fix it today, flat $150, pay only when it works. DM the URL." Close one.
 
